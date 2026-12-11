@@ -1,0 +1,9 @@
+# NetBeans / Ant
+build/
+dist/
+nbproject/private/
+.class
+
+# Sistema
+.DS_Store
+Thumbs.db
