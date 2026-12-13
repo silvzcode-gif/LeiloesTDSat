@@ -41,14 +41,32 @@ public class ProdutosDAO {
             return false;
         }
     }
-    
-    public ArrayList<ProdutosDTO> listarProdutos(){
-        
-        return listagem;
-    }
-    
-    
-    
-        
-}
+     public ArrayList<ProdutosDTO> listarProdutos(){
 
+        listagem.clear();
+        conn = new conectaDAO().connectDB();
+        String sql = "SELECT * FROM produtos";
+
+        try {
+            prep = conn.prepareStatement(sql);
+            resultset = prep.executeQuery();
+
+            while (resultset.next()) {
+                ProdutosDTO produto = new ProdutosDTO();
+                produto.setId(resultset.getInt("id"));
+                produto.setNome(resultset.getString("nome"));
+                produto.setValor(resultset.getInt("valor"));
+                produto.setStatus(resultset.getString("status"));
+                listagem.add(produto);
+            }
+
+            resultset.close();
+            prep.close();
+            conn.close();
+        } catch (Exception erro) {
+            System.out.println("Erro ao listar: " + erro.getMessage());
+        }
+
+        return listagem;
+    }   
+}
