@@ -67,6 +67,26 @@ public class ProdutosDAO {
             System.out.println("Erro ao listar: " + erro.getMessage());
         }
 
-        return listagem;
+         
+             return listagem;
     }   
+
+    public boolean venderProduto(int id){
+
+        conn = new conectaDAO().connectDB();
+        String sql = "UPDATE produtos SET status = 'Vendido' WHERE id = ? AND status = 'A Venda'";
+
+        try {
+            prep = conn.prepareStatement(sql);
+            prep.setInt(1, id);
+            int linhas = prep.executeUpdate();
+            prep.close();
+            conn.close();
+            return linhas > 0;
+        } catch (Exception erro) {
+            System.out.println("Erro ao vender: " + erro.getMessage());
+            return false;
+        }
+    }
+
 }
