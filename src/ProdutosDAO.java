@@ -22,7 +22,7 @@ public class ProdutosDAO {
     ResultSet resultset;
     ArrayList<ProdutosDTO> listagem = new ArrayList<>();
     
-        public void cadastrarProduto (ProdutosDTO produto){
+            public boolean cadastrarProduto (ProdutosDTO produto){
 
         conn = new conectaDAO().connectDB();
         String sql = "INSERT INTO produtos (nome, valor, status) VALUES (?, ?, ?)";
@@ -35,8 +35,10 @@ public class ProdutosDAO {
             prep.executeUpdate();
             prep.close();
             conn.close();
+            return true;
         } catch (Exception erro) {
             System.out.println("Erro ao cadastrar: " + erro.getMessage());
+            return false;
         }
     }
     
